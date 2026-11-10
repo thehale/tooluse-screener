@@ -15,7 +15,7 @@ import (
 
 func (p Policy) CheckCommand(line string) Verdict {
 	commands := command.All(line)
-	reasons := p.denyReasons(slices.Concat(commands, blindCommandsFor(commands)))
+	reasons := p.denyReasons(readingsFor(commands))
 	matchingByCommand := allowRulesByCommand(p.allowed.commandRules, commands)
 	writeVerdict, hasWriteVerdict := p.writeVerdict(commands)
 
@@ -55,6 +55,21 @@ func (p Policy) writeVerdictForDeniedPaths(commands []command.Command) (Verdict,
 	} else {
 		return Verdict{}, false
 	}
+}
+
+func readingsFor(commands []command.Command) []command.Command {
+	literal := slices.Concat(commands, blindCommandsFor(commands))
+	return slices.Concat(literal, unwrappedCommandsFor(literal))
+}
+
+func unwrappedCommandsFor(commands []command.Command) []command.Command {
+	var unwrapped []command.Command
+	for _, one := range commands {
+		if inner, isWrapped := one.Unwrapped(); isWrapped {
+			unwrapped = append(unwrapped, inner)
+		}
+	}
+	return unwrapped
 }
 
 func blindCommandsFor(commands []command.Command) []command.Command {

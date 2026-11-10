@@ -1,0 +1,57 @@
+# Copyright (c) Joseph Hale, 2026
+# SPDX-License-Identifier: MPL-2.0
+
+denied:
+  - git clone
+  - patterns: '^rm -rf'
+--------------------------------------------------------------------------------
+$ROOT % timeout 120 git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % timeout -s KILL --preserve-status 2m git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % env git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % env -i GIT_TRACE=1 git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % command git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % nice -n 10 git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % nohup git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % exec git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % time git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % stdbuf -oL git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % ionice -c 3 git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % setsid git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % sudo -u builder git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % timeout 120 nice env LANG=C git clone /work/app
+deny: Command matches a denied rule: git clone
+
+$ROOT % { git clone /work/app; }
+deny: Command matches a denied rule: git clone
+
+$ROOT % ( git clone /work/app )
+deny: Command matches a denied rule: git clone
+
+$ROOT % ls && timeout 5 rm -rf /work/app
+deny: Command matches a denied rule: ^rm -rf

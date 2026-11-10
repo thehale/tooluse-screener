@@ -250,6 +250,11 @@ friendly -exec "scary"
   **entire** command.
 - In the case of a tie, denial wins.
 
+A `denied` rule also sees through a wrapper that runs the command after
+it, so it refuses `timeout 120 git clone` and `env A=1 git clone` as it
+refuses `git clone`. An `allowed` rule does not, so a wrapped command is
+asked about.
+
 #### Trusted Git Directories
 
 ```yaml

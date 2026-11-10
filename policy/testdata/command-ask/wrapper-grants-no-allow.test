@@ -1,0 +1,19 @@
+# Copyright (c) Joseph Hale, 2026
+# SPDX-License-Identifier: MPL-2.0
+
+denied:
+  - git push
+allowed:
+  - git status
+--------------------------------------------------------------------------------
+$ROOT % timeout 5 git status
+ask: no automatic policy found for command
+
+$ROOT % env git status
+ask: no automatic policy found for command
+
+$ROOT % command -v git push
+ask: no automatic policy found for command
+
+$ROOT % timeout 5
+ask: no automatic policy found for command
