@@ -195,6 +195,10 @@ denied:
 A glob written from neither `/` nor `~/` is read from the directory
 tooluse-screener runs in.
 
+A denied path also refuses a shell redirect that writes it, such as
+`echo key > ~/.ssh/id_ed25519`. The target is read as the shell reads it,
+so `~`, `$HOME` and `${HOME}` at its start name your home.
+
 A Claude Code hook with a `matcher` has to name every tool that edits:
 
 ```json

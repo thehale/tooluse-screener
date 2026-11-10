@@ -1,0 +1,27 @@
+# Copyright (c) Joseph Hale, 2026
+# SPDX-License-Identifier: MPL-2.0
+
+denied:
+  - paths:
+      - /**/.bashrc
+allowed:
+  - echo
+  - cat
+--------------------------------------------------------------------------------
+$ROOT % echo hi > ~/.bashrc
+deny: Path matches a denied rule: /**/.bashrc
+
+$ROOT % cat x > $HOME/.bashrc
+deny: Path matches a denied rule: /**/.bashrc
+
+$ROOT % cat x >> ${HOME}/.bashrc
+deny: Path matches a denied rule: /**/.bashrc
+
+$ROOT % echo hi > "$HOME/.bashrc"
+deny: Path matches a denied rule: /**/.bashrc
+
+$ROOT % echo hi > "$HOME"/.bashrc
+deny: Path matches a denied rule: /**/.bashrc
+
+$ROOT % echo hi > '/home/me/.bashrc'
+deny: Path matches a denied rule: /**/.bashrc

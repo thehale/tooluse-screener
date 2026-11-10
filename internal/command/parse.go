@@ -158,7 +158,7 @@ func writesOf(source string, stmt *syntax.Stmt) []string {
 func writeTarget(source string, redirect *syntax.Redirect) (target string, isWrite bool) {
 	word := source[redirect.Word.Pos().Offset():redirect.Word.End().Offset()]
 	if isWriteOp(redirect.Op) && !isDuplicationTarget(word) {
-		return shell.Literal(word), true
+		return pathOf(redirect.Word), true
 	} else {
 		return "", false
 	}

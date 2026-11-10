@@ -39,6 +39,31 @@ func TestWrites(t *testing.T) {
 
 	t.Run("a target the shell works out is unresolved", func(t *testing.T) {
 		writes(t, `echo hi > "$out"`, "")
+		writes(t, "echo hi > $HOME_DIR/out.log", "")
+		writes(t, "echo hi > ${HOME:-/tmp}/out.log", "")
+		writes(t, "echo hi > /work/$HOME", "")
+		writes(t, "echo hi > /work/*.log", "")
+		writes(t, `echo hi > /work/out\ log`, "")
+	})
+
+	t.Run("quotes around a target are taken off", func(t *testing.T) {
+		writes(t, `echo hi > "/work/out.log"`, "/work/out.log")
+		writes(t, `echo hi > '/work/out*.log'`, "/work/out*.log")
+		writes(t, `echo hi > /work/"out log"`, "/work/out log")
+	})
+
+	t.Run("a home at the start of a target is the home directory", func(t *testing.T) {
+		t.Setenv("HOME", "/home/agent")
+		writes(t, "echo hi > ~/out.log", "~/out.log")
+		writes(t, "echo hi > $HOME/out.log", "/home/agent/out.log")
+		writes(t, "echo hi > ${HOME}/out.log", "/home/agent/out.log")
+		writes(t, `echo hi > "$HOME/out.log"`, "/home/agent/out.log")
+		writes(t, `echo hi > "$HOME"/out.log`, "/home/agent/out.log")
+	})
+
+	t.Run("a quoted tilde is not a home", func(t *testing.T) {
+		writes(t, `echo hi > "~/out.log"`, "")
+		writes(t, `echo hi > '~/out.log'`, "")
 	})
 
 	t.Run("a compound statement's redirect attaches to the first command inside it", func(t *testing.T) {
