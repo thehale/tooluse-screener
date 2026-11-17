@@ -13,8 +13,8 @@ func (o options) dispatch(arguments []string, in io.Reader, out, complaints io.W
 	case subcommand == "" && *o.answering:
 		return o.complainOfHookOutsideCheck(complaints)
 	case subcommand == "":
-		o.printUsage(complaints)
-		return usageError
+		o.printUsage(out)
+		return 0
 	case subcommand == "check":
 		return o.runCheck(tail, in, out, complaints)
 	case subcommand == "test":

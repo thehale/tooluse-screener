@@ -101,7 +101,7 @@ func TestCheckingOneCommand(t *testing.T) {
 
 func TestSayingWhatItIs(t *testing.T) {
 	t.Run("asking for help is not an error, however it is asked", func(t *testing.T) {
-		for _, asking := range [][]string{{"help"}, {"-h"}, {"--help"}} {
+		for _, asking := range [][]string{{}, {"help"}, {"-h"}, {"--help"}} {
 			out, code := outcomeOf(t, asking...)
 			if code != 0 {
 				t.Errorf("%q exited %d, wanted 0", asking, code)
