@@ -73,7 +73,11 @@ func misspelling(arguments []string) string {
 }
 
 func (o options) complainOfMisspelling(complaints io.Writer, badFlag string) int {
-	_, _ = fmt.Fprintf(complaints, "%s: %s is not a flag. Write -%s.\n", name, badFlag, badFlag)
+	return o.complainOfUsage(complaints, "%s is not a flag. Write -%s.", badFlag, badFlag)
+}
+
+func (o options) complainOfUsage(complaints io.Writer, format string, args ...any) int {
+	_, _ = fmt.Fprintf(complaints, name+": "+format+"\n", args...)
 	o.printUsage(complaints)
 	return usageError
 }

@@ -4,7 +4,6 @@
 package main
 
 import (
-	"fmt"
 	"io"
 )
 
@@ -34,13 +33,9 @@ func firstAndRest(arguments []string) (string, []string) {
 }
 
 func (o options) complainOfUnknownSubcommand(subcommand string, complaints io.Writer) int {
-	_, _ = fmt.Fprintf(complaints, "%s: %q is not a subcommand. Use: %s check '%s'\n", name, subcommand, name, subcommand)
-	o.printUsage(complaints)
-	return usageError
+	return o.complainOfUsage(complaints, "%q is not a subcommand. Use: %s check '%s'", subcommand, name, subcommand)
 }
 
 func (o options) complainOfHookOutsideCheck(complaints io.Writer) int {
-	_, _ = fmt.Fprintf(complaints, "%s: use %s check --hook\n", name, name)
-	o.printUsage(complaints)
-	return usageError
+	return o.complainOfUsage(complaints, "use %s check --hook", name)
 }
