@@ -145,6 +145,13 @@ func TestSayingWhatItIs(t *testing.T) {
 		}
 	})
 
+	t.Run("one dash on a word that is no flag at all suggests nothing", func(t *testing.T) {
+		_, complaints, code := runWithComplaints(t, "-x", "check", "ls")
+		if code != usageError || strings.Contains(complaints, "Write --x") {
+			t.Errorf("exit %d wrote %q to stderr", code, complaints)
+		}
+	})
+
 	t.Run("a usage error complains on stderr rather than stdout", func(t *testing.T) {
 		var out, complaints bytes.Buffer
 		code := run([]string{"--nonsense"}, strings.NewReader(""), &out, &complaints)

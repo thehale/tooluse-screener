@@ -10,7 +10,7 @@ import (
 )
 
 func (o options) withParsedFlags(tail []string, out, complaints io.Writer, then func([]string) int) int {
-	if badFlag := misspelling(tail); badFlag == "" {
+	if badFlag := o.misspelling(tail); badFlag == "" {
 		return o.parseFlags(tail, out, complaints, then)
 	} else {
 		return o.complainOfMisspelling(complaints, badFlag)

@@ -58,18 +58,23 @@ const name = "tooluse-screener"
 
 const usageError = 64
 
-func misspelling(arguments []string) string {
+func (o options) misspelling(arguments []string) string {
 	for _, one := range arguments {
 		switch {
 		case one == "--" || !strings.HasPrefix(one, "-"):
 			return ""
-		case one == "-h" || strings.HasPrefix(one, "--"):
+		case one == "-h" || strings.HasPrefix(one, "--") || !o.isFlag(one[1:]):
 			continue
 		default:
 			return one
 		}
 	}
 	return ""
+}
+
+func (o options) isFlag(word string) bool {
+	flagName, _, _ := strings.Cut(word, "=")
+	return flagName == "help" || o.flags.Lookup(flagName) != nil
 }
 
 func (o options) complainOfMisspelling(complaints io.Writer, badFlag string) int {
