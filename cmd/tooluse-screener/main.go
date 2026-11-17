@@ -19,7 +19,7 @@ func main() {
 }
 
 func run(arguments []string, in io.Reader, out, complaints io.Writer) int {
-	cliOptions := optionsFor(complaints)
+	cliOptions := optionsFor()
 	return cliOptions.withParsedFlags(asFlags(arguments), out, complaints, func(args []string) int {
 		return cliOptions.answer(args, in, out, complaints)
 	})
@@ -32,9 +32,9 @@ type options struct {
 	path      *string
 }
 
-func optionsFor(complaints io.Writer) options {
+func optionsFor() options {
 	flags := flag.NewFlagSet(name, flag.ContinueOnError)
-	flags.SetOutput(complaints)
+	flags.SetOutput(io.Discard)
 	flags.Usage = func() {}
 
 	return options{

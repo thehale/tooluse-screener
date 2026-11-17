@@ -23,8 +23,7 @@ func (o options) parseFlags(tail []string, out, complaints io.Writer, then func(
 		o.printUsage(out)
 		return 0
 	case err != nil:
-		o.printUsage(complaints)
-		return usageError
+		return o.complainOfUsage(complaints, "%v", err)
 	default:
 		return then(o.flags.Args())
 	}

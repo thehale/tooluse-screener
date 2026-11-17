@@ -152,6 +152,13 @@ func TestSayingWhatItIs(t *testing.T) {
 		}
 	})
 
+	t.Run("a flag the parser refuses is complained of under the program's name", func(t *testing.T) {
+		_, complaints, code := runWithComplaints(t, "--nonsense", "check", "ls")
+		if code != usageError || !strings.HasPrefix(complaints, "tooluse-screener: flag provided but not defined: -nonsense\n") {
+			t.Errorf("exit %d wrote %q to stderr", code, complaints)
+		}
+	})
+
 	t.Run("a usage error complains on stderr rather than stdout", func(t *testing.T) {
 		var out, complaints bytes.Buffer
 		code := run([]string{"--nonsense"}, strings.NewReader(""), &out, &complaints)
