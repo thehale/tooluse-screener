@@ -121,6 +121,15 @@ func TestSayingWhatItIs(t *testing.T) {
 		}
 	})
 
+	t.Run("help shows each subcommand at work", func(t *testing.T) {
+		out, _ := outcomeOf(t, "help")
+		for _, example := range []string{"tooluse-screener check 'git status'", "tooluse-screener test policy-tests/"} {
+			if !strings.Contains(out, example) {
+				t.Errorf("help does not show %s", example)
+			}
+		}
+	})
+
 	t.Run("one dash is not how a flag is spelled", func(t *testing.T) {
 		for _, badFlag := range []string{"-hook", "-version", "-config-file", "-help"} {
 			var out, complaints bytes.Buffer

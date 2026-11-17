@@ -113,7 +113,20 @@ func (o options) printUsage(writer io.Writer) {
 	_, _ = fmt.Fprintln(writer, "Check a Bash command against the shared agent permission policy.")
 	_, _ = fmt.Fprintln(writer, "\nUsage: tooluse-screener [flags] check <command>\n       tooluse-screener [flags] test <path>...\n       tooluse-screener [flags] check --hook\n       tooluse-screener help\n\nFlags:")
 	o.printFlags(writer)
+	_, _ = fmt.Fprint(writer, examples)
 }
+
+const examples = `
+Examples:
+  tooluse-screener check 'git status'
+        Print allow, deny or ask with its reason. Exit 0, 1 or 2 to match.
+  tooluse-screener test policy-tests/
+        Run every .test file under policy-tests/ against the policy.
+  tooluse-screener --config-file policy.yaml check ls
+        Check that an edited policy parses before it applies.
+
+A usage error, or a policy that will not read, exits 64.
+`
 
 func (o options) printFlags(writer io.Writer) {
 	o.flags.VisitAll(func(one *flag.Flag) {
