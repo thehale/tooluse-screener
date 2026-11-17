@@ -41,10 +41,11 @@ func TestRunningSpecs(t *testing.T) {
 		}
 	})
 
-	t.Run("no files is a usage error", func(t *testing.T) {
-		out, code := outcomeOf(t, "--config-file", policy, "test")
-		if code != usageError || out != "" {
-			t.Errorf("exit %d said %q", code, out)
+	t.Run("no files is a usage error that says what to name", func(t *testing.T) {
+		out, complaints, code := runWithComplaints(t, "--config-file", policy, "test")
+		named := strings.HasPrefix(complaints, "tooluse-screener: test takes a .test file or a directory of them")
+		if code != usageError || out != "" || !named {
+			t.Errorf("exit %d wrote %q to stdout and %q to stderr", code, out, complaints)
 		}
 	})
 

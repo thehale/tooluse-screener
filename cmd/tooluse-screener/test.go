@@ -24,8 +24,7 @@ func (o options) runTests(tail []string, out, complaints io.Writer) int {
 
 func (o options) runSpecs(paths []string, out, complaints io.Writer) int {
 	if len(paths) == 0 {
-		o.printUsage(complaints)
-		return usageError
+		return o.complainOfUsage(complaints, "test takes a .test file or a directory of them: %s test policy-tests/", name)
 	} else {
 		return o.testSpecs(paths, out, complaints)
 	}

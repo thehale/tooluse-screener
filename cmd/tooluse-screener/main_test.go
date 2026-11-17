@@ -53,9 +53,17 @@ func TestCheckingOneCommand(t *testing.T) {
 		}
 	})
 
-	t.Run("check with two commands is a usage error", func(t *testing.T) {
-		if _, code := outcomeOf(t, "--config-file", policy, "check", "git status", "shutdown now"); code != usageError {
-			t.Errorf("exit %d, wanted %d", code, usageError)
+	t.Run("check with two commands is a usage error that says to quote one", func(t *testing.T) {
+		_, complaints, code := runWithComplaints(t, "--config-file", policy, "check", "git", "status")
+		if code != usageError || !strings.HasPrefix(complaints, "tooluse-screener: check takes one command, quoted whole") {
+			t.Errorf("exit %d wrote %q to stderr", code, complaints)
+		}
+	})
+
+	t.Run("check --hook with a command is a usage error that says why", func(t *testing.T) {
+		_, complaints, code := runWithComplaints(t, "--config-file", policy, "check", "--hook", "ls")
+		if code != usageError || !strings.HasPrefix(complaints, "tooluse-screener: check --hook reads its call on stdin") {
+			t.Errorf("exit %d wrote %q to stderr", code, complaints)
 		}
 	})
 

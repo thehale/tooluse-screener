@@ -25,8 +25,7 @@ func (o options) checkHook(args []string, in io.Reader, out, complaints io.Write
 	if len(args) == 0 {
 		return hook.Main(in, out, complaints, lazyPolicy(*o.path))
 	} else {
-		o.printUsage(complaints)
-		return usageError
+		return o.complainOfUsage(complaints, "check --hook reads its call on stdin and takes no command.")
 	}
 }
 
@@ -36,8 +35,7 @@ func (o options) checkOne(args []string, out, complaints io.Writer) int {
 	if len(args) == 1 {
 		return o.checkLine(args[0], out, complaints)
 	} else {
-		o.printUsage(complaints)
-		return usageError
+		return o.complainOfUsage(complaints, "check takes one command, quoted whole: %s check 'git status'", name)
 	}
 }
 
