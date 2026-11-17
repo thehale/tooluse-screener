@@ -179,13 +179,15 @@ func TestSayingWhatItIs(t *testing.T) {
 		}
 	})
 
-	t.Run("it says which build it is", func(t *testing.T) {
-		out, code := outcomeOf(t, "--version")
-		if code != 0 || !strings.HasPrefix(out, "tooluse-screener ") {
-			t.Errorf("exit %d said %q", code, out)
-		}
-		if strings.TrimSpace(strings.TrimPrefix(out, "tooluse-screener ")) == "" {
-			t.Errorf("named no version: %q", out)
+	t.Run("it says which build it is, however it is asked", func(t *testing.T) {
+		for _, asking := range []string{"--version", "version"} {
+			out, code := outcomeOf(t, asking)
+			if code != 0 || !strings.HasPrefix(out, "tooluse-screener ") {
+				t.Errorf("%s exited %d and said %q", asking, code, out)
+			}
+			if strings.TrimSpace(strings.TrimPrefix(out, "tooluse-screener ")) == "" {
+				t.Errorf("%s named no version: %q", asking, out)
+			}
 		}
 	})
 }

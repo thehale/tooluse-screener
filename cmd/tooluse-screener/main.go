@@ -47,8 +47,7 @@ func optionsFor() options {
 
 func (o options) answer(args []string, in io.Reader, out, complaints io.Writer) int {
 	if *o.reporting {
-		_, _ = fmt.Fprintln(out, name, version())
-		return 0
+		return printVersion(out)
 	} else {
 		return o.dispatch(args, in, out, complaints)
 	}
@@ -100,6 +99,11 @@ func asFlags(arguments []string) []string {
 	}
 }
 
+func printVersion(out io.Writer) int {
+	_, _ = fmt.Fprintln(out, name, version())
+	return 0
+}
+
 func version() string {
 	build, hasBuild := debug.ReadBuildInfo()
 	if hasBuild && build.Main.Version != "" {
@@ -111,7 +115,7 @@ func version() string {
 
 func (o options) printUsage(writer io.Writer) {
 	_, _ = fmt.Fprintln(writer, "Check a Bash command against the shared agent permission policy.")
-	_, _ = fmt.Fprintln(writer, "\nUsage: tooluse-screener [flags] check <command>\n       tooluse-screener [flags] test <path>...\n       tooluse-screener [flags] check --hook\n       tooluse-screener help\n\nFlags:")
+	_, _ = fmt.Fprintln(writer, "\nUsage: tooluse-screener [flags] check <command>\n       tooluse-screener [flags] test <path>...\n       tooluse-screener [flags] check --hook\n       tooluse-screener help\n       tooluse-screener version\n\nFlags:")
 	o.printFlags(writer)
 	_, _ = fmt.Fprint(writer, examples)
 }

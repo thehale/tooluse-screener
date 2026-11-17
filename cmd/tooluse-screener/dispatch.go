@@ -19,6 +19,8 @@ func (o options) dispatch(arguments []string, in io.Reader, out, complaints io.W
 		return o.runCheck(tail, in, out, complaints)
 	case subcommand == "test":
 		return o.runTests(tail, out, complaints)
+	case subcommand == "version":
+		return printVersion(out)
 	default:
 		return o.complainOfUnknownSubcommand(subcommand, complaints)
 	}
