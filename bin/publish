@@ -90,7 +90,7 @@ origin_path() {
 	remote="${remote%.git}"
 	remote="${remote#*@}"
 	remote="${remote#*://}"
-	echo "${remote/:/\/}"
+	echo "$remote" | tr ':' '/'
 }
 
 module_path() {

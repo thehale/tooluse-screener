@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Joseph Hale
 # SPDX-License-Identifier: MPL-2.0
 
-# Usage: bin/yamlformat [--fix]
+# Usage: bin/check/yamlformat [--fix]
 
 set -euo pipefail
 
@@ -10,9 +10,8 @@ PATHS=(
 	".github"
 )
 
-# yamlfmt strips every blank line by default, which collapses a workflow into
-# an unreadable wall. Keep the blank lines that separate blocks.
 CONFIG='
+line_ending: lf
 formatter:
   type: basic
   retain_line_breaks_single: true

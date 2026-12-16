@@ -2,19 +2,31 @@
 # Copyright (c) 2026 Joseph Hale
 # SPDX-License-Identifier: MPL-2.0
 
-# Usage: bin/gofmtcheck
+# Usage: bin/check/goformat [--fix]
 
 set -euo pipefail
 
 main() {
+	if [[ "${1:-}" == "--fix" ]]; then
+		gofmt -w .
+	else
+		check
+	fi
+}
+
+check() {
 	local unformatted
 	unformatted="$(gofmt -l .)"
 
 	if [[ -n "$unformatted" ]]; then
-		echo "Not formatted with gofmt:"
-		echo "$unformatted"
-		exit 1
+		refuse "$unformatted"
 	fi
+}
+
+refuse() {
+	echo "Not formatted with gofmt:" >&2
+	echo "$1" >&2
+	exit 1
 }
 
 main "$@"
