@@ -3,33 +3,45 @@
 # SPDX-License-Identifier: MPL-2.0
 
 setup() {
-	REPO="$(cd "$BATS_TEST_DIRNAME/../.." && pwd)"
-	RELEASE="$REPO/bin/${BATS_TEST_FILENAME##*/}"
-	RELEASE="${RELEASE%.bats}"
-
-	unset "${!GIT_@}"
-	unset CI
-
-	PATH="$BATS_TEST_TMPDIR/stub:$PATH"
-
-	export GIT_CONFIG_GLOBAL=/dev/null
-	export GIT_CONFIG_SYSTEM=/dev/null
-
-	ORIGIN="${BATS_TEST_TMPDIR:?}/origin.git"
-	VERSION="1.2.3"
-
-	mkdir --parents "$BATS_TEST_TMPDIR/work"
-	cd "$BATS_TEST_TMPDIR/work"
+	locate_release
+	isolate_from_workstation
+	enter_project
 	unpublishable
+	release_target
 	release_history
 }
 
+locate_release() {
+	REPO="$(cd "$BATS_TEST_DIRNAME/../.." && pwd)"
+	RELEASE="$REPO/bin/${BATS_TEST_FILENAME##*/}"
+	RELEASE="${RELEASE%.bats}"
+}
+
+isolate_from_workstation() {
+	unset "${!GIT_@}"
+	unset CI
+
+	export GIT_CONFIG_GLOBAL=/dev/null
+	export GIT_CONFIG_SYSTEM=/dev/null
+}
+
+enter_project() {
+	mkdir -p "$BATS_TEST_TMPDIR/work"
+	cd "$BATS_TEST_TMPDIR/work"
+}
+
 unpublishable() {
-	mkdir --parents "$BATS_TEST_TMPDIR/stub"
+	mkdir -p "$BATS_TEST_TMPDIR/stub"
 	for reaching in goreleaser gh; do
 		printf '#!/usr/bin/env bash\necho "the tests do not publish" >&2\nexit 1\n' >"$BATS_TEST_TMPDIR/stub/$reaching"
 		chmod +x "$BATS_TEST_TMPDIR/stub/$reaching"
 	done
+	PATH="$BATS_TEST_TMPDIR/stub:$PATH"
+}
+
+release_target() {
+	ORIGIN="${BATS_TEST_TMPDIR:?}/origin.git"
+	VERSION="1.2.3"
 }
 
 release_history() {
@@ -45,7 +57,7 @@ release_history() {
 }
 
 checks() {
-	mkdir --parents bin
+	mkdir -p bin
 	printf '#!/usr/bin/env bash\n%s\n' "$1" >bin/ci
 	chmod +x bin/ci
 }
